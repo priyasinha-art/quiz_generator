@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalkboard Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="frame">
+  <div class="board">
+
+    <!-- SETUP SCREEN: pick subject + question count -->
+    <div id="setup-screen" class="screen">
+      <p class="eyebrow">Room 204 &middot; Pick your subject</p>
+      <h1>Chalkboard Quiz</h1>
+
+      <p class="section-label">Choose a category</p>
+      <div class="category-grid" id="category-grid"></div>
+
+      <p class="section-label">How many questions?</p>
+      <div class="count-row" id="count-row"></div>
+
+      <p class="hint" id="setup-hint">Pick a category to continue.</p>
+
+      <div class="actions">
+        <button class="chalk-btn" id="setup-start-btn" disabled>Start quiz</button>
+      </div>
+    </div>
+
+    <!-- QUESTION SCREEN -->
+    <div id="question-screen" class="screen hidden">
+      <div class="progress-row">
+        <span class="progress-label" id="progress-label">Question 1 of 10</span>
+        <span class="timer-badge" id="timer-badge">&#9201; 00:00</span>
+      </div>
+      <div class="tally" id="tally"></div>
+      <p class="question-text" id="question-text"></p>
+      <p class="skip-note">Answering is optional &mdash; tap again to unselect, or move on without choosing.</p>
+      <div class="options" id="options"></div>
+      <div class="actions">
+        <button class="chalk-btn secondary-btn" id="quit-btn">End quiz</button>
+        <button class="chalk-btn" id="next-btn">Skip</button>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-screen" class="screen hidden">
+      <p class="eyebrow">Graded &amp; handed back</p>
+      <div class="score-stamp">
+        <div class="stamp-circle">
+          <span class="num" id="score-num">0/10</span>
+          <span class="den">score</span>
+        </div>
+        <div>
+          <p class="score-msg" id="score-msg"></p>
+          <p class="score-sub" id="score-sub"></p>
+        </div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+      <div class="actions">
+        <button class="chalk-btn secondary-btn" id="new-quiz-btn">Choose new subject</button>
+        <button class="chalk-btn" id="restart-btn">Retake</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
